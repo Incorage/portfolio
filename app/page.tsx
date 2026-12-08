@@ -62,7 +62,7 @@ export default function Home() {
   }
 
   return (
-    <div className="portfolio-page" id="top" lang={language}>
+    <div className="portfolio-page" lang={language}>
       <PortfolioHeader language={language} onLanguageChange={toggleLanguage} />
       <main>
         <section className="portfolio-width portfolio-intro" aria-labelledby="intro-title">

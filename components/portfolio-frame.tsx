@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/reveal";
-import { assets } from "@/lib/assets";
+import { assets, publicAsset } from "@/lib/assets";
 import { contactsHref, homeHref, portfolioLabels } from "@/lib/portfolio-navigation";
 import { profile, siteCopy, type Language } from "@/lib/portfolio";
 
@@ -17,6 +17,7 @@ export function PortfolioHeader({ language, languageHref, onLanguageChange, curr
   currentPage?: "work" | "contacts";
 }) {
   const labels = portfolioLabels[language];
+  const homeTopHref = publicAsset(homeHref(language, "top"));
   const nextLanguage = language === "ru" ? "en" : "ru";
   const [compact, setCompact] = useState(false);
   const [active, setActive] = useState<Section>("cases");
@@ -80,8 +81,8 @@ export function PortfolioHeader({ language, languageHref, onLanguageChange, curr
     </button>
   );
   const nav = [
-    { href: homeHref(language, "cases"), label: copy.portfolioTitle, current: currentPage === "work" && active === "cases" ? "location" : undefined },
-    { href: homeHref(language, "about"), label: labels.about, current: currentPage === "work" && active === "about" ? "location" : undefined },
+    { href: publicAsset(homeHref(language, "cases")), label: copy.portfolioTitle, current: currentPage === "work" && active === "cases" ? "location" : undefined },
+    { href: publicAsset(homeHref(language, "about")), label: labels.about, current: currentPage === "work" && active === "about" ? "location" : undefined },
     { href: contactsHref(language), label: labels.contacts, current: currentPage === "contacts" ? "page" : undefined }
   ] as const;
 
@@ -95,10 +96,10 @@ export function PortfolioHeader({ language, languageHref, onLanguageChange, curr
         <nav className="portfolio-header-inner portfolio-enter" aria-label={copy.mainNav}>
           <div className="portfolio-nav portfolio-nav--sections">
             {nav.slice(0, 2).map(item => (
-              <Link key={item.href} href={item.href} aria-current={item.current}>{item.label}</Link>
+              <a key={item.href} href={item.href} aria-current={item.current}>{item.label}</a>
             ))}
           </div>
-          <Link className="portfolio-name" href={homeHref(language, "top")}>{profile.name[language]}</Link>
+          <a className="portfolio-name" href={homeTopHref}>{profile.name[language]}</a>
           <div className="portfolio-nav portfolio-nav--tools">
             <Link className="portfolio-desktop-control" href={nav[2].href} aria-current={nav[2].current}>{nav[2].label}</Link>
             {languageControl}
@@ -133,16 +134,17 @@ export function PortfolioHeader({ language, languageHref, onLanguageChange, curr
         }}
       >
         <div className="portfolio-mobile-menu-bar">
-          <Link className="portfolio-name" href={homeHref(language, "top")} onClick={closeMenu}>{profile.name[language]}</Link>
+          <a className="portfolio-name" href={homeTopHref} onClick={closeMenu}>{profile.name[language]}</a>
           <div className="portfolio-nav">
             {languageControl}
             <button aria-label={copy.closeMenu} autoFocus type="button" onClick={closeMenu}><X size={21} aria-hidden="true" /></button>
           </div>
         </div>
         <nav className="portfolio-mobile-menu-links" aria-label={copy.mobileNav}>
-          {nav.map(item => (
-            <Link key={item.href} href={item.href} aria-current={item.current} onClick={closeMenu}>{item.label}</Link>
+          {nav.slice(0, 2).map(item => (
+            <a key={item.href} href={item.href} aria-current={item.current} onClick={closeMenu}>{item.label}</a>
           ))}
+          <Link href={nav[2].href} aria-current={nav[2].current} onClick={closeMenu}>{nav[2].label}</Link>
           <button aria-checked={!light} role="switch" type="button" onClick={toggleTheme}>
             <span>{mobileTheme}</span>
             <span className="portfolio-theme-track" aria-hidden="true">
@@ -158,7 +160,7 @@ export function PortfolioHeader({ language, languageHref, onLanguageChange, curr
 export function PortfolioFooter({ language }: { language: Language }) {
   return (
     <Reveal as="footer" className="portfolio-footer portfolio-width">
-      <Link className="portfolio-name" href={homeHref(language, "top")}>{profile.name[language]}</Link>
+      <a className="portfolio-name" href={publicAsset(homeHref(language, "top"))}>{profile.name[language]}</a>
       <div className="portfolio-footer-links">
         <Link href={contactsHref(language)}>{portfolioLabels[language].contacts}</Link>
       </div>

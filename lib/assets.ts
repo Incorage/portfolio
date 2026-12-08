@@ -1,4 +1,4 @@
-const publicAsset = (path: string) => `${process.env.NEXT_PUBLIC_PORTFOLIO_BASE_PATH ?? ""}${path}`;
+export const publicAsset = (path: string) => `${process.env.NEXT_PUBLIC_PORTFOLIO_BASE_PATH ?? ""}${path}`;
 
 export const assets = {
   favicon: publicAsset("/favicon.svg"),

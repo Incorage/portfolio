@@ -94,7 +94,10 @@ body { background: var(--folio-page); color: var(--folio-ink); }
   transition: background-color 200ms ease;
 }
 
-.portfolio-nav :is(a:hover, button:hover, [aria-current]) { background: var(--folio-menu-active); }
+.portfolio-nav [aria-current] { background: var(--folio-menu-active); }
+@media (min-width: 681px) and (hover: hover) and (pointer: fine) {
+  .portfolio-nav :is(a, button):hover { background: var(--folio-menu-active); }
+}
 .portfolio-nav .portfolio-theme { padding-inline: 8px; }
 .portfolio-language { gap: 6px; }
 .portfolio-language-flag { flex: none; border-radius: 50%; }
@@ -286,7 +289,8 @@ html:has(.portfolio-mobile-menu[open]) { overflow: hidden; }
 .portfolio-mobile-menu-bar .portfolio-name { font-size: 20px; }
 .portfolio-mobile-menu-links { display: grid; padding: 4px 5px 0; border-top: 1px solid var(--folio-line); }
 .portfolio-mobile-menu-links :is(a, button) { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 48px; padding-inline: 10px; border-radius: 12px; text-align: left; font-size: 15px; }
-.portfolio-mobile-menu-links :is(a:hover, button:hover, [aria-current]) { background: var(--folio-menu-active); }
+.portfolio-mobile-menu-links [aria-current] { background: var(--folio-menu-active); }
+.portfolio-mobile-menu-links button { user-select: none; }
 .portfolio-theme-track {
   display: flex;
   align-items: center;
