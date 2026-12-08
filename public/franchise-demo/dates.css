@@ -1,0 +1,71 @@
+.crm-date-field { position:relative; }
+.crm-date-field>.icon { display:none; }
+.field.crm-date-field input[type=date] { padding-right:44px; }
+.crm-date-field input::-webkit-calendar-picker-indicator { display:none; }
+.crm-date-trigger { display:grid;place-items:center;position:absolute;right:0;top:0;width:36px;height:36px;color:var(--muted);border-radius:4px; }
+.crm-date-trigger:hover { background:var(--accent-surface);color:var(--blue); }
+.crm-date-trigger[aria-expanded=true] { color:var(--blue); }
+.month-label.crm-date-field { border:1px solid var(--border);border-radius:4px;background:var(--panel);padding-right:40px;color:var(--text);min-height:36px; }
+.month-label.crm-date-field input { pointer-events:none; }
+.crm-calendar { position:fixed;inset:auto;margin:0;padding:12px;width:296px;max-width:calc(100vw - 16px);overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);box-shadow:0 8px 24px var(--shadow-color);font:14px/20px Roboto,Arial,sans-serif; }
+.crm-calendar-header { display:grid;grid-template-columns:36px 1fr 36px;align-items:center;margin-bottom:8px;gap:4px; }
+.crm-calendar button { min-height:36px;border-radius:4px; }
+.crm-calendar-header button { font-weight:500; }
+.crm-calendar-header button:first-child,.crm-calendar-header button:last-child { font-size:24px;font-weight:400; }
+.crm-calendar button:hover,.crm-calendar button:focus-visible { background:var(--accent-surface);color:var(--blue); }
+.crm-calendar button:focus-visible { outline:2px solid var(--blue);outline-offset:-2px; }
+.crm-calendar-days { display:grid;grid-template-columns:repeat(7,1fr);gap:2px; }
+.crm-calendar-weekday { padding:6px 0;text-align:center;font-size:12px;color:var(--muted); }
+.crm-calendar [aria-current=date] { box-shadow:inset 0 0 0 1px var(--focus-ring);color:var(--blue); }
+.crm-calendar [aria-pressed=true] { background:var(--action);color:white; }
+.crm-calendar [aria-pressed=true]:hover { background:var(--action-hover);color:white; }
+.crm-calendar-periods { display:grid;grid-template-columns:repeat(3,1fr);gap:6px; }
+.crm-calendar-periods button { min-height:44px; }
+.crm-calendar-footer { display:flex;justify-content:space-between;margin-top:12px;padding-top:8px;border-top:1px solid var(--line); }
+.crm-calendar-footer button { padding:6px 8px;color:var(--blue); }
+@media(max-width:600px) { .crm-date-trigger { width:44px;height:44px; }.month-label.crm-date-field { min-height:44px; }.crm-calendar button { min-height:40px; } }
+@media(prefers-reduced-motion:no-preference) {
+  #main.section-enter>*,#results.results-enter>* { animation:crm-section-enter .24s cubic-bezier(.2,.8,.2,1); }
+  .crm-calendar:popover-open { animation:crm-calendar-enter .16s ease-out; }
+  @keyframes crm-section-enter { from { opacity:0;transform:translateY(10px); } to { opacity:1;transform:translateY(0); } }
+  @keyframes crm-calendar-enter { from { opacity:0;transform:translateY(4px); } to { opacity:1;transform:translateY(0); } }
+}
+
+.request-date-field { display:grid;gap:6px;min-width:0; }
+.request-date-label { color:var(--text-secondary);font-size:13px; }
+.request-date-field .crm-date-trigger { position:static;width:100%;height:auto;min-height:36px;display:flex;justify-content:space-between;gap:8px;padding:7px 12px;border:1px solid var(--border);background:var(--panel); }
+.request-date-field .crm-date-trigger:hover { color:var(--blue);background:var(--accent-surface); }
+.request-date-field .crm-date-trigger[aria-invalid=true] { border-color:var(--danger-border); }
+.request-date-field small { font-size:12px;line-height:16px;color:var(--muted); }
+.request-date-values:not([hidden]) { display:flex;flex-wrap:wrap;gap:4px;max-height:120px;overflow-y:auto;padding:2px; }
+.request-date-chip { min-height:28px;padding:4px 8px;border-radius:4px;background:var(--accent-surface);color:var(--blue);font-size:12px; }
+.request-date-chip:hover { background:var(--accent-soft); }
+.crm-calendar-footer [data-cal=done] { background:var(--action);color:#fff; }
+.crm-calendar-footer [data-cal=done]:hover,.crm-calendar-footer [data-cal=done]:focus-visible { background:var(--action-hover);color:#fff; }
+@media(max-width:600px) { .request-date-field .crm-date-trigger,.request-date-chip { min-height:44px; } }
+
+/* The result grows with the list up to the dialog's viewport limit. */
+#dialog:has(.request-batch-result) > .dialog-body { display:flex;flex-direction:column;overflow:hidden;padding-bottom:12px; }
+.request-batch-result { display:flex;flex-direction:column;gap:24px;min-height:0; }
+.request-result-banner {
+  display:flex;flex:none;align-items:center;gap:16px;padding:8px;border-radius:8px;
+  background:linear-gradient(75.28deg,#8790cf 11.722%,#e1ebff 115.23%);
+  color:#111827;font-size:14px;line-height:20px;
+}
+.request-result-art { display:block;flex:none;position:relative;width:36px;height:36px;overflow:hidden; }
+.request-result-art img { display:block;position:absolute;inset:-2px;width:40px;height:40px; }
+.request-result-scroll { min-height:0;overflow-y:auto;overscroll-behavior:contain; }
+.request-result-scroll:focus-visible { outline:2px solid var(--focus-ring);outline-offset:-2px; }
+.request-result-list { list-style:none;margin:0;padding:0; }
+.request-result-row {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;
+  align-items:start;padding-block:8px;overflow-wrap:anywhere;
+}
+.request-result-row + .request-result-row { border-top:1px solid var(--line); }
+.request-result-object { font-size:16px;font-weight:500;line-height:24px; }
+.request-result-job { grid-column:1/-1;color:var(--muted);font-size:14px;line-height:20px; }
+.request-result-reason { grid-column:1/-1;display:flex;align-items:flex-start;gap:8px;color:var(--danger);font-size:12px;line-height:16px; }
+.request-result-date { display:flex;align-items:center;gap:8px;line-height:20px;white-space:nowrap; }
+.request-result-icon { display:block;flex:none; }
+:root[data-theme="dark"] .request-result-icon--calendar { filter:brightness(0) invert(.82); }
+@media(max-width:600px), (max-height:460px) { .request-batch-result { gap:12px; } }

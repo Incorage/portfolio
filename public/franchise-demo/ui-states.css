@@ -1,0 +1,195 @@
+/* Shared interaction states. Editable fields use the brand accent when active. */
+button:focus:not(:focus-visible),a:focus:not(:focus-visible),[tabindex]:focus:not(:focus-visible),dialog:focus,dialog h2[tabindex="-1"]:focus{outline:none}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible,
+.voice-dialog :focus-visible,.notification-item:focus-visible,.notification-filters button:focus-visible,.mark-all:focus-visible,
+.crm-calendar button:focus-visible,.schedule-scroll:focus-visible,.schedule-object-button:focus-visible,.schedule-object-option:focus-visible,
+.schedule-panel .day-tabs button:focus-visible,.password-toggle:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.month-label:focus-within{outline:none}
+input:not([type="checkbox"],[type="radio"],[type="file"],[type="hidden"]):focus,
+textarea:focus,
+select:focus,
+.search:focus-within,
+.chat-page .thread-search:focus-within,
+.dropzone:focus-within,
+.crm-select-trigger:is(:focus,[aria-expanded="true"]),
+.field.crm-date-field:has(>.crm-date-trigger:is(:focus,[aria-expanded="true"]))>input,
+.crm-date-field>.crm-date-trigger:is(:focus,[aria-expanded="true"]) {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+.search input:focus,.chat-page .thread-search input:focus,.dropzone input:focus,
+.field.crm-date-field>.crm-date-trigger:is(:focus,[aria-expanded="true"]),
+.month-label.crm-date-field>input:focus,.schedule-date-label>input:focus {
+  outline: none;
+}
+.search:where(.crm-select-search,.participant-search .search) {
+  min-width: 0;
+  padding-inline: 12px;
+  background: var(--panel);
+}
+.search:where(.crm-select-search,.participant-search .search):focus-within {
+  border-color: transparent;
+  outline-offset: -2px;
+}
+.search > input[type="search"] {
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.search-icon {
+  flex: 0 0 20px;
+  height: 20px;
+  background: var(--muted);
+  mask: url("assets/c9bd9b81-0680-44b3-b4fa-3ab7abc48041.svg") center / contain no-repeat;
+}
+.participant-search .search { width: 100%; }
+@media(max-width:600px) {
+  .search.crm-select-search,.participant-search .search { min-height: 44px; }
+}
+.field.crm-date-field>.crm-date-trigger:focus{color:var(--blue)}
+.voice-type input:focus-visible+span{outline-color:var(--focus-ring)}
+/* Match all header targets without distorting their source SVGs. */
+.header-tools{gap:8px}
+.header-tools .icon-btn{width:36px;height:36px;min-height:36px;padding:8px;border-radius:8px;transition:background-color 160ms ease,box-shadow 180ms ease,transform 180ms ease}
+.header-tools .icon{width:20px;height:20px}
+.header-tools .icon img{width:100%;height:100%;object-fit:contain}
+.header-tools .profile{height:36px;min-height:36px;gap:6px;margin-left:4px;padding:0 4px;border-radius:8px;transition:background-color 160ms ease}
+.header-tools .profile:hover{background:var(--bg)}
+.header-tools .profile-circle{width:32px;height:32px;flex:none}
+.header-tools .profile>.icon{width:16px;height:16px}
+.tinted-icon{background:currentColor;-webkit-mask:var(--tinted-icon) center/contain no-repeat;mask:var(--tinted-icon) center/contain no-repeat}
+.nav-item .tinted-icon{color:inherit}
+/* Desktop entry point for voice commands. */
+.voice-launcher {
+  position: fixed;
+  right: calc(24px + env(safe-area-inset-right, 0px));
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 8;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: 50%;
+}
+.voice-launcher .icon,.voice-launcher .icon img { width: 24px; height: 24px; }
+/* Keep the assistant gradient when the generic icon-button hover applies. */
+.voice-launcher,.mobile-voice{background:var(--voice-gradient);background-size:150% 150%;background-position:50% 50%;box-shadow:0 0 7px var(--voice-shadow);transition:background-position 300ms ease,box-shadow 200ms ease,transform 180ms ease}
+.voice-launcher.icon-btn .icon img{filter:brightness(0) invert(1)}
+@media(hover:hover){
+ .voice-launcher:hover,.mobile-voice:hover{background-image:var(--voice-gradient);background-color:transparent;background-position:100% 0;box-shadow:0 0 0 3px var(--voice-shadow),0 0 16px var(--voice-shadow);transform:translateY(-1px)}
+ .voice-launcher:hover .icon,.mobile-voice:hover .icon{animation:voice-invite 650ms ease-in-out}
+}
+.voice-launcher:active,.mobile-voice:active{transform:scale(.96);box-shadow:0 0 8px var(--voice-shadow)}
+@keyframes voice-invite{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.thread-context-menu svg{width:20px;height:20px}
+.chat-page .thread-more{color:var(--text-secondary)}
+.thread-avatar small{color:var(--text-secondary);background:var(--bg)}
+@media(max-width:600px){
+ .header-tools{gap:4px}
+ .header-tools .icon-btn,.header-tools .profile{width:44px;min-width:44px;height:44px;min-height:44px}
+ .header-tools .profile{margin-left:0;padding:0;justify-content:center}
+ .header-tools .desktop-tool,.voice-launcher{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .header-tools .icon-btn,.header-tools .profile,.voice-launcher,.mobile-voice{transition:none}
+ .voice-launcher:hover .icon,.mobile-voice:hover .icon{animation:none}
+ .voice-launcher:hover,.mobile-voice:hover,.voice-launcher:active,.mobile-voice:active{transform:none}
+}
+/* Notifications float above the workspace without a modal backdrop. */
+dialog.notifications-panel{z-index:40}
+dialog.notifications-panel::backdrop{background:transparent;backdrop-filter:none}
+.toolbar-controls{display:flex;align-items:center;gap:8px;flex:none}
+.toolbar-controls .sort-control{width:36px;min-width:36px;height:36px;padding:0}
+@media(max-width:1100px){
+ .toolbar-controls .filter-label{display:none}
+ .toolbar-controls .filter-button{width:36px;min-width:36px;height:36px;padding:0}
+}
+@media(max-width:800px){
+ .schedule-panel .toolbar-controls{grid-column:2;justify-self:end}
+}
+@media(max-width:600px){
+ .toolbar-controls{order:2}
+ .toolbar-controls .sort-control,.toolbar-controls .filter-button{width:44px;min-width:44px;height:44px;min-height:44px;padding:0}
+}
+/* Keep the same sort → filter order inside the group at every breakpoint. */
+.toolbar-controls>.sort-menu-wrap,.toolbar-controls>.filter-button{order:0}
+/* One scroll area for the entire chat form, including the group title. */
+dialog.create-chat-dialog{padding:0;overflow:hidden}
+dialog.create-chat-dialog[open]{display:flex;flex-direction:column}
+.create-chat-dialog #create-chat-form{flex:1 1 auto;min-height:0;overflow:hidden;gap:0}
+.create-chat-dialog header{flex:none;padding-block:20px 12px;padding-inline:24px}
+.create-chat-dialog header h2{min-width:0;overflow-wrap:anywhere}
+.create-chat-dialog .create-chat-body{display:flex;flex-direction:column;gap:16px;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-padding-block:16px;padding:8px 24px 24px}
+.create-chat-body>.chat-title-reveal,.create-chat-body>.participant-search,.create-chat-body>.participant-list{flex:none}
+.create-chat-body>.participant-list{max-height:none;overflow:visible}
+.create-chat-dialog footer{flex:none;padding:16px 24px;background:var(--panel)}
+@media(max-width:600px){
+ .create-chat-dialog :is(header,.create-chat-body,footer){
+  padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));
+ }
+ .create-chat-dialog header{padding-block-start:0}
+ .create-chat-dialog .create-chat-body{padding-block-end:20px}
+ .create-chat-dialog footer{padding-block:12px calc(16px + env(safe-area-inset-bottom,0px))}
+}
+/* Pointer-opened overlays return focus without showing the opener ring. */
+.dialog-return-focus:focus{outline:none!important}
+
+@media (max-width:600px) {
+  :root {
+    --mobile-control-size:44px;
+    --mobile-tab-size:56px;
+    --mobile-nav-padding:4px;
+    --mobile-voice-size:48px;
+    --mobile-dock-height:calc(var(--mobile-voice-size) + var(--mobile-tab-size) + 2 * var(--mobile-nav-padding) + 1px + env(safe-area-inset-bottom,0px));
+  }
+
+  .btn,.text-btn,.icon-btn,.toolbar .search {
+    min-height:var(--mobile-control-size);
+  }
+  .icon-btn,.qr,.pagination .icon-btn,
+  .chat-page .thread-more,.pending-file .icon-btn,
+  .composer-controls .chat-send {
+    width:var(--mobile-control-size);
+    min-width:var(--mobile-control-size);
+    height:var(--mobile-control-size);
+    min-height:var(--mobile-control-size);
+    flex:none;
+    padding:0;
+  }
+  .icon-btn .icon {width:20px;height:20px}
+  .icon-btn .icon img {width:100%;height:100%;object-fit:contain}
+  .qr {height:auto}
+  .chat-page .thread-search,.composer-controls>input[name=message],
+  .chat-title-field input {
+    min-height:var(--mobile-control-size);
+  }
+
+  .mobile-voice {height:var(--mobile-voice-size)}
+  .mobile-tabs {padding:var(--mobile-nav-padding);min-height:0}
+  .mobile-tabs .nav-item {
+    height:var(--mobile-tab-size);
+    min-height:var(--mobile-tab-size);
+    padding:4px;
+    gap:4px;
+  }
+  .mobile-tabs .nav-item .icon {width:20px;height:20px}
+  .mobile-menu .nav-item {text-align:left;justify-content:flex-start}
+
+  .crm-calendar button,.thread-context-menu button,.voice-dialog .voice-example {
+    min-height:var(--mobile-control-size);
+  }
+  .crm-calendar-header {grid-template-columns:44px minmax(0,1fr) 44px}
+
+  .home-stories {height:132px}
+  .story-slide {padding-bottom:48px}
+  .story-controls,.story-control,.story-segment {
+    height:var(--mobile-control-size);
+  }
+  .story-control,.story-segment,.story-segment[aria-current="true"] {
+    width:var(--mobile-control-size);
+  }
+
+  .schedule-date-label {padding-right:32px}
+  .schedule-date-label .crm-date-trigger {min-width:var(--mobile-control-size)}
+  .schedule-date-label>span {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}

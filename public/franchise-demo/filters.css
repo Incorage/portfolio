@@ -1,0 +1,48 @@
+/* Reuse the modal's form and native focus management in a side panel. */
+dialog#dialog.filters-panel {
+  position: fixed;
+  inset: 64px 24px auto auto;
+  margin: 0;
+  width: 460px;
+  max-width: calc(100vw - 32px);
+  height: calc(100dvh - 88px);
+  max-height: calc(100dvh - 88px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 40px var(--shadow-color);
+  opacity: 0;
+  transform: translateX(calc(100% + 24px));
+}
+dialog#dialog.filters-panel[open] {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+  transform: translateX(0);
+}
+.filters-panel .dialog-header { flex: none; padding: 16px 20px; }
+.filters-panel .dialog-header h2 { outline: none; }
+.filters-panel .dialog-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 20px 24px;
+}
+.filters-panel .dialog-footer { flex: none; padding: 16px 20px; }
+dialog#dialog.filters-panel::backdrop { background: var(--overlay-soft); opacity: 0; }
+dialog#dialog.filters-panel[open]::backdrop { opacity: 1; }
+@media (max-width: 600px) {
+  dialog#dialog.filters-panel {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    height: calc(100dvh - 16px - env(safe-area-inset-top, 0px));
+    max-height: calc(100dvh - 16px - env(safe-area-inset-top, 0px));
+    border: 0;
+    transform: translateY(100%);
+  }
+  dialog#dialog.filters-panel[open] { transform: translateY(var(--sheet-drag, 0px)); }
+  dialog#dialog.filters-panel[open] { animation: none; }
+}
+/* Match the notification badge without affecting the button layout. */
+.filter-button .filter-indicator { top: -7px; right: -7px; }

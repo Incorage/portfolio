@@ -1,8 +1,10 @@
 import { assets } from "@/lib/assets";
 
 export type Language = "ru" | "en";
+export type ProjectId = "franchise" | "flow" | "staff-crm";
 
 export type Project = {
+  id: ProjectId;
   title: string;
   year: string;
   logo: string;
@@ -68,7 +70,7 @@ export const siteCopy: Record<Language, SiteCopy> = {
     heroDescription:
       "UX/UI-дизайнер с опытом 2+ года. Создаю CRM-системы, корпоративные сервисы и мобильные приложения",
     telegramCta: "Написать в тг",
-    portfolioTitle: "Мои работы",
+    portfolioTitle: "Кейсы",
     closingTitle: "Спасибо за просмотр! Буду рад сотрудничеству",
     resumeCta: "Скачать резюме",
     mailCta: "Почта",
@@ -94,7 +96,7 @@ export const siteCopy: Record<Language, SiteCopy> = {
     heroDescription:
       "UX/UI designer with 2+ years of experience. I create CRM systems, corporate services, and mobile applications",
     telegramCta: "Message me on Telegram",
-    portfolioTitle: "My work",
+    portfolioTitle: "Work",
     closingTitle: "Thanks for watching! I’d be happy to collaborate",
     resumeCta: "Download resume",
     mailCta: "Email",
@@ -120,6 +122,7 @@ export const siteCopy: Record<Language, SiteCopy> = {
 export const projects = {
   ru: [
     {
+      id: "franchise",
       title: "Система управления магазинами по франшизе",
       year: "2026",
       logo: assets.logoKurt,
@@ -140,6 +143,7 @@ export const projects = {
       team: ["Я", "3 бэкендера", "2 фронтендера", "QA"]
     },
     {
+      id: "flow",
       title: "Сервис поиска подработки для самозанятых",
       year: "2025",
       logo: assets.logoFlow,
@@ -159,6 +163,7 @@ export const projects = {
       team: ["Я", "2 бэкендера", "1 фронтендер", "QA"]
     },
     {
+      id: "staff-crm",
       title: "CRM-система управления персоналом",
       year: "2024",
       logo: assets.logoCentr,
@@ -187,6 +192,7 @@ export const projects = {
   ],
   en: [
     {
+      id: "franchise",
       title: "Franchise store management system",
       year: "2026",
       logo: assets.logoKurt,
@@ -207,6 +213,7 @@ export const projects = {
       team: ["Me", "3 backend developers", "2 frontend developers", "QA"]
     },
     {
+      id: "flow",
       title: "Job search service for self-employed workers",
       year: "2025",
       logo: assets.logoFlow,
@@ -225,6 +232,7 @@ export const projects = {
       team: ["Me", "2 backend developers", "1 frontend developer", "QA"]
     },
     {
+      id: "staff-crm",
       title: "CRM system for personnel management",
       year: "2024",
       logo: assets.logoCentr,

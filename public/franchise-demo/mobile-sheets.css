@@ -1,0 +1,59 @@
+/* Dialog controls stay in view when the form needs to scroll. */
+dialog#dialog{width:var(--dialog-width,500px)}
+#dialog[open]{display:flex;flex-direction:column;overflow:hidden}
+:where(#dialog)>:is(.dialog-header,.dialog-footer){position:relative;inset:auto;flex:none}
+:where(#dialog)>.dialog-body{
+  flex:1 1 auto;min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  scroll-padding-block:16px;
+}
+:where(#dialog) .dialog-header h2{min-width:0;overflow-wrap:anywhere;outline:none}
+:where(#dialog) .dialog-header .icon-btn{flex:none}
+:where(#dialog) .dialog-footer,.create-chat-dialog footer{flex-wrap:wrap}
+:where(#dialog) .dialog-footer>button,.create-chat-dialog footer>button{
+  height:auto;max-width:100%;white-space:normal;overflow-wrap:anywhere;
+}
+.form-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sheet-handle{display:none}
+@media(max-width:600px){
+  html:has(dialog[open]),body:has(dialog[open]){overflow:hidden;overscroll-behavior:none}
+  dialog#dialog,dialog.voice-dialog,dialog.mobile-menu,dialog.create-chat-dialog{
+    position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:none;
+    max-height:calc(100dvh - 16px - env(safe-area-inset-top,0px));
+    padding:0;border:0;border-radius:24px 24px 0 0;background:var(--panel);
+    overflow:hidden;overscroll-behavior:contain;box-shadow:0 -8px 40px var(--shadow-color);
+    --dialog-enter-distance:100%;
+    transform:translateY(var(--sheet-drag,0px));
+  }
+  dialog.voice-dialog[open],dialog.mobile-menu[open]{display:flex;flex-direction:column}
+  .sheet-handle{display:flex;flex:none;align-items:center;justify-content:center;height:24px;touch-action:none;cursor:grab}
+  .sheet-handle span{width:40px;height:4px;border-radius:4px;background:var(--border)}
+  .sheet-dragging .sheet-handle{cursor:grabbing}
+  #dialog .dialog-header,.voice-dialog .voice-topbar,.mobile-menu .mobile-menu-heading,.create-chat-dialog header{
+    position:relative;top:auto;flex:none;padding:0 16px 12px;min-height:48px;gap:12px;
+  }
+  #dialog .dialog-header .icon-btn,.voice-dialog .voice-icon-button,.mobile-menu-heading .icon-btn,.create-chat-dialog header .icon-btn{flex:none;width:44px;height:44px}
+  .voice-dialog .voice-body,.mobile-menu .mobile-menu-content{
+    flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+    scroll-padding-block:16px;-webkit-overflow-scrolling:touch;
+  }
+  #dialog .dialog-footer,.voice-dialog .voice-footer,.create-chat-dialog footer{
+    position:relative;bottom:auto;flex:none;flex-wrap:wrap;
+    padding:12px 16px calc(16px + env(safe-area-inset-bottom,0px));
+    border-top:1px solid var(--border);background:var(--panel);
+  }
+  #dialog .dialog-footer>button,.create-chat-dialog footer>button{flex:1 1 120px;min-height:44px}
+  #dialog>:is(.dialog-header,.dialog-body,.dialog-footer){
+    padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));
+  }
+  .form-row,.form-row.thirds{grid-template-columns:minmax(0,1fr);gap:20px}
+  .voice-prompt{flex-wrap:wrap}
+  .mobile-menu .mobile-menu-content{padding:0 16px calc(16px + env(safe-area-inset-bottom,0px))}
+}
+@media(prefers-reduced-motion:no-preference){
+  dialog:where(#dialog,.voice-dialog,.mobile-menu,.create-chat-dialog)[open]{animation:dialog-enter .24s cubic-bezier(.2,.8,.2,1)}
+  dialog:where(#dialog,.voice-dialog,.mobile-menu,.create-chat-dialog).sheet-dragging{animation:none}
+  @keyframes dialog-enter{
+    from{opacity:0;transform:translateY(var(--dialog-enter-distance,5px))}
+    to{opacity:1;transform:translateY(0)}
+  }
+}

@@ -1,0 +1,25 @@
+/* JS retains the open dialog through exit; backdrop follows the same timing. */
+dialog#dialog.filters-panel[open], dialog.notifications-panel[open] { animation: none; }
+.panel-entering::backdrop { animation: panel-backdrop-in .26s ease both; }
+.panel-leaving::backdrop { animation: panel-backdrop-out .26s ease both; }
+@keyframes panel-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes panel-backdrop-out { from { opacity: 1; } to { opacity: 0; } }
+.sort-menu-wrap { position: relative; flex: none; }
+.sort-control { flex: none; padding-inline: 10px; }
+.sort-control.is-active { color: var(--blue); border-color: var(--focus-ring); background: var(--accent-surface); }
+.sort-options { position: fixed; z-index: 1000; display: flex; flex-direction: column; gap: 4px; min-width: 200px; padding: 4px; background: var(--panel); border: 1px solid var(--border); border-radius: 6px; box-shadow: 0 8px 24px #0002; }
+.sort-options[hidden] { display: none; }
+.sort-option { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 44px; padding: 10px 12px; text-align: left; border-radius: 4px; }
+.sort-option:hover { background: var(--bg); }
+.sort-option[aria-checked=true] { color: var(--blue); background: var(--accent-surface); }
+.record-sub { overflow-wrap: anywhere; }
+@media(max-width:1100px) { .sort-control span { display: none; } }
+@media(max-width:600px) {
+  .toolbar-right .sort-menu-wrap { order: 2; }
+  .toolbar-right .sort-control { width: 44px; height: 44px; padding: 0; }
+  .toolbar-right .filter-button { min-height: 44px; }
+  .toolbar .search { min-height: 44px; }
+  .employee-row .record-main { flex-basis: calc(100% - 132px); }
+  .employee-row .record-sub { align-items: flex-start; }
+}
+@media(prefers-reduced-motion:reduce) { .panel-entering::backdrop, .panel-leaving::backdrop { animation: none; } }

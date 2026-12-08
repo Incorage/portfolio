@@ -4,7 +4,7 @@ import type React from "react";
 import { useEffect, useRef, useState } from "react";
 
 type RevealProps = {
-  as?: "div" | "section" | "footer" | "h1" | "h2" | "h3" | "p" | "span";
+  as?: "div" | "section" | "footer" | "dl" | "figcaption" | "h1" | "h2" | "h3" | "p" | "span";
   children: React.ReactNode;
   className?: string;
   delay?: number;
@@ -56,7 +56,7 @@ export function Reveal({
   return (
     <Tag
       {...props}
-      ref={(node) => {
+      ref={(node: HTMLElement | null) => {
         ref.current = node;
       }}
       className={`reveal ${className}`}

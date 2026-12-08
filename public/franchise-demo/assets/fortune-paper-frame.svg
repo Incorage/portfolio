@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none">
+  <path stroke="#b88b4c" stroke-width="1" d="M8 1.5h32a6.5 6.5 0 0 0 6.5 6.5v32a6.5 6.5 0 0 0-6.5 6.5H8A6.5 6.5 0 0 0 1.5 40V8A6.5 6.5 0 0 0 8 1.5Z"/>
+  <path stroke="#d7b984" stroke-width=".8" d="M10.5 4h27a9 9 0 0 0 6.5 6.5v27a9 9 0 0 0-6.5 6.5h-27A9 9 0 0 0 4 37.5v-27A9 9 0 0 0 10.5 4Z"/>
+  <g fill="#ac7c3b">
+    <path id="spark" d="M2.8 0Q3.3 2.3 5.6 2.8Q3.3 3.3 2.8 5.6Q2.3 3.3 0 2.8Q2.3 2.3 2.8 0Z"/>
+    <use href="#spark" x="42.4"/><use href="#spark" y="42.4"/><use href="#spark" x="42.4" y="42.4"/>
+  </g>
+</svg>

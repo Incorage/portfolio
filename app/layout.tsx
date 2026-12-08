@@ -1,9 +1,11 @@
-﻿import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
+import "./portfolio.css";
 
-const inter = Inter({
-  subsets: ["cyrillic", "latin"],
+const inter = localFont({
+  src: "./inter-variable.woff2",
+  weight: "100 900",
   variable: "--font-inter",
   display: "swap"
 });
@@ -19,8 +21,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ru">
-      <body className={`${inter.variable} bg-page font-sans text-ink antialiased`}>{children}</body>
+    <html lang="ru" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: 'try { if (localStorage.getItem("portfolio-theme") === "light") document.documentElement.dataset.portfolioTheme = "light"; } catch {}' }} />
+      </head>
+      <body className={`${inter.variable} font-sans antialiased`}>{children}</body>
     </html>
   );
 }

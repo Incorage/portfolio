@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f4f6">
+  <meta name="description" content="Вход в кабинет АУТ">
+  <title>Вход в кабинет — АУТ</title>
+  <link rel="icon" href="assets/franchise-logo.svg">
+  <link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="theme.css?v=seasonal-theme-1"><script src="theme.js?v=seasonal-theme-1"></script>
+  <link rel="stylesheet" href="styles.css?v=burgundy-2">
+  <link rel="stylesheet" href="login.css?v=password-setup-1">
+  <script defer src="login.js?v=fortune-session-1"></script>
+<link rel="stylesheet" href="ui-states.css?v=search-fields-2"></head>
+<body class="login-page">
+  <main id="main" class="login-main">
+    <section class="login-card" aria-labelledby="login-title">
+      <a class="brand" href="login.html" aria-label="АУТ — страница входа">
+        <img src="assets/franchise-logo.svg" width="32" height="34" alt="">
+        <span>АУТ</span>
+      </a>
+      <div id="login-step">
+        <h1 id="login-title">Вход в кабинет</h1>
+        <p class="login-subtitle">Введите логин и пароль для входа в систему</p>
+        <form id="login-form" method="post" novalidate>
+          <div class="login-fields">
+            <label class="field">
+              <span class="sr-only">Логин</span>
+              <input id="login" name="username" type="text" placeholder="Логин" autocomplete="username" autocapitalize="none" spellcheck="false" required aria-describedby="login-error">
+            </label>
+            <label class="field password-field">
+              <span class="sr-only">Пароль</span>
+              <input id="password" name="password" type="password" placeholder="Пароль" autocomplete="current-password" required aria-describedby="login-error">
+            </label>
+            <button class="password-toggle" type="button" aria-controls="password" aria-pressed="false" aria-label="Показать пароль" title="Показать пароль"><img src="assets/eye.svg" width="20" height="20" alt=""></button>
+          </div>
+          <p id="login-error" class="login-error" role="alert" hidden></p>
+          <button class="btn primary login-submit" type="submit">Войти</button>
+        </form>
+        <p class="login-note">Нет доступа? Обратитесь к администратору вашей организации.</p>
+      </div>
+      <div id="setup-step" hidden>
+        <h1 id="setup-title" tabindex="-1">Установите постоянный пароль</h1>
+        <p class="login-subtitle">Введите временный пароль, который вы получили от системы, и придумайте новый.</p>
+        <form id="setup-form" method="post" novalidate>
+          <input name="username" type="text" autocomplete="username" hidden>
+          <div class="login-fields">
+          <div class="setup-field">
+            <label class="setup-label" for="temporary-password">Временный пароль</label>
+            <div class="field password-field">
+              <input id="temporary-password" name="currentPassword" type="password" autocomplete="current-password" required>
+              <button class="password-toggle" type="button" aria-controls="temporary-password" aria-pressed="false" aria-label="Показать временный пароль" title="Показать временный пароль"><img src="assets/eye.svg" width="20" height="20" alt=""></button>
+            </div>
+          </div>
+          <div class="setup-field">
+            <label class="setup-label" for="new-password">Новый пароль</label>
+            <div class="field password-field">
+              <input id="new-password" name="newPassword" type="password" autocomplete="new-password" required aria-describedby="password-rules">
+              <button class="password-toggle" type="button" aria-controls="new-password" aria-pressed="false" aria-label="Показать новый пароль" title="Показать новый пароль"><img src="assets/eye.svg" width="20" height="20" alt=""></button>
+            </div>
+          </div>
+          <ul id="password-rules" class="password-rules" aria-label="Требования к новому паролю">
+            <li data-rule="length">Минимум 8 символов</li>
+            <li data-rule="digit">Хотя бы одна цифра</li>
+            <li data-rule="special">Хотя бы один спецсимвол</li>
+            <li data-rule="uppercase">Хотя бы одна заглавная буква</li>
+          </ul>
+          <div class="setup-field">
+            <label class="setup-label" for="repeat-password">Повторите новый пароль</label>
+            <div class="field password-field">
+              <input id="repeat-password" name="repeatPassword" type="password" autocomplete="new-password" required>
+              <button class="password-toggle" type="button" aria-controls="repeat-password" aria-pressed="false" aria-label="Показать повтор нового пароля" title="Показать повтор нового пароля"><img src="assets/eye.svg" width="20" height="20" alt=""></button>
+            </div>
+          </div>
+          </div>
+          <p id="setup-error" class="login-error" role="alert" hidden></p>
+          <button class="btn primary login-submit" type="submit">Сохранить пароль</button>
+          <button class="setup-back" type="button">Вернуться ко входу</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
