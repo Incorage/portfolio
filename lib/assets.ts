@@ -1,6 +1,7 @@
 const publicAsset = (path: string) => `${process.env.NEXT_PUBLIC_PORTFOLIO_BASE_PATH ?? ""}${path}`;
 
 export const assets = {
+  favicon: publicAsset("/favicon.svg"),
   avatar: publicAsset("/avatar.webp"),
   telegramWhite: publicAsset("/icons/button-tg-icon.svg"),
   telegramIcon: publicAsset("/icons/icon-button-social-telegram.svg"),

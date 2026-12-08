@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { assets } from "@/lib/assets";
 import "./globals.css";
 import "./portfolio.css";
 
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   description:
     "Портфолио UX/UI-дизайнера: CRM, мобильные сервисы, дизайн-системы и сложные пользовательские сценарии.",
   icons: {
-    icon: "favicon.svg"
+    icon: { url: assets.favicon, type: "image/svg+xml" }
   }
 };
 
