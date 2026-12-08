@@ -37,7 +37,7 @@ export function Reveal({
       return;
     }
 
-    const bottomMargin = Tag === "footer" ? "0px" : window.innerWidth >= 1024 ? "-160px" : "-96px";
+    const bottomMargin = Tag === "footer" || window.innerWidth <= 680 ? "0px" : window.innerWidth >= 1024 ? "-160px" : "-96px";
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry?.isIntersecting) {

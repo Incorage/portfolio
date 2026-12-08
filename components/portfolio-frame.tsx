@@ -113,8 +113,11 @@ export function PortfolioHeader({ language, languageHref, onLanguageChange, curr
               aria-label={copy.openMenu}
               className="portfolio-menu-trigger"
               type="button"
-              onClick={() => {
-                menu.current?.showModal();
+              onClick={event => {
+                const dialog = menu.current;
+                if (!dialog) return;
+                dialog.toggleAttribute("data-pointer-open", event.detail > 0);
+                dialog.showModal();
                 setMenuOpen(true);
               }}
             >
@@ -129,6 +132,9 @@ export function PortfolioHeader({ language, languageHref, onLanguageChange, curr
         id="portfolio-mobile-menu"
         ref={menu}
         onClose={() => setMenuOpen(false)}
+        onKeyDown={event => {
+          if (event.key === "Tab") event.currentTarget.removeAttribute("data-pointer-open");
+        }}
         onClick={event => {
           if (event.target === event.currentTarget) closeMenu();
         }}
@@ -137,7 +143,7 @@ export function PortfolioHeader({ language, languageHref, onLanguageChange, curr
           <a className="portfolio-name" href={homeTopHref} onClick={closeMenu}>{profile.name[language]}</a>
           <div className="portfolio-nav">
             {languageControl}
-            <button aria-label={copy.closeMenu} autoFocus type="button" onClick={closeMenu}><X size={21} aria-hidden="true" /></button>
+            <button className="portfolio-menu-close" aria-label={copy.closeMenu} autoFocus type="button" onClick={closeMenu}><X size={21} aria-hidden="true" /></button>
           </div>
         </div>
         <nav className="portfolio-mobile-menu-links" aria-label={copy.mobileNav}>
