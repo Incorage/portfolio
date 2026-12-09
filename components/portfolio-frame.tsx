@@ -164,11 +164,29 @@ export function PortfolioHeader({ language, languageHref, onLanguageChange, curr
 }
 
 export function PortfolioFooter({ language }: { language: Language }) {
+  const [fullMotion, setFullMotion] = useState(false);
+
+  useEffect(() => {
+    setFullMotion(document.documentElement.dataset.portfolioMotion === "full");
+  }, []);
+
+  function toggleMotion() {
+    const next = !fullMotion;
+    const settings = document.documentElement.dataset;
+    if (next) settings.portfolioMotion = "full";
+    else delete settings.portfolioMotion;
+    try { localStorage.setItem("portfolio-motion", next ? "full" : "system"); } catch {}
+    setFullMotion(next);
+  }
+
   return (
     <Reveal as="footer" className="portfolio-footer portfolio-width">
       <a className="portfolio-name" href={publicAsset(homeHref(language, "top"))}>{profile.name[language]}</a>
       <div className="portfolio-footer-links">
         <Link href={contactsHref(language)}>{portfolioLabels[language].contacts}</Link>
+        <button className="portfolio-motion-toggle" type="button" aria-pressed={fullMotion} onClick={toggleMotion}>
+          {language === "ru" ? "Полная анимация" : "Full animations"}
+        </button>
       </div>
     </Reveal>
   );
