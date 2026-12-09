@@ -24,7 +24,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="ru" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: 'try { const settings = document.documentElement.dataset; if (localStorage.getItem("portfolio-theme") === "light") settings.portfolioTheme = "light"; if (localStorage.getItem("portfolio-motion") === "full") settings.portfolioMotion = "full"; } catch {}' }} />
+        <script dangerouslySetInnerHTML={{ __html: 'try { if (localStorage.getItem("portfolio-theme") === "light") document.documentElement.dataset.portfolioTheme = "light"; } catch {}' }} />
       </head>
       <body className={`${inter.variable} font-sans antialiased`}>{children}</body>
     </html>

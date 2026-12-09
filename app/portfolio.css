@@ -97,7 +97,7 @@ body { background: var(--folio-page); color: var(--folio-ink); }
 @media (min-width: 681px) and (hover: hover) and (pointer: fine) {
   .portfolio-nav :is(a, button):hover { background: var(--folio-menu-active); }
 }
-.portfolio-nav :is(.portfolio-theme, .portfolio-motion-toggle) { padding-inline: 8px; }
+.portfolio-nav .portfolio-theme { padding-inline: 8px; }
 .portfolio-language { gap: 6px; }
 .portfolio-language-flag { flex: none; border-radius: 50%; }
 .portfolio-nav .portfolio-menu-trigger { display: none; }
@@ -310,26 +310,6 @@ html:has(.portfolio-mobile-menu[open]) { overflow: hidden; }
 [role="switch"][aria-checked="true"] .portfolio-switch-track { background: var(--folio-menu-active); }
 [role="switch"][aria-checked="true"] .portfolio-switch-thumb { transform: translateX(20px); }
 
-.portfolio-nav .portfolio-motion-toggle[aria-pressed="true"] {
-  color: var(--folio-focus);
-  background: var(--folio-menu-active);
-}
-
-.portfolio-nav .portfolio-motion-toggle,
-.portfolio-mobile-menu-links .portfolio-motion-toggle { display: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  .portfolio-mobile-menu-links .portfolio-motion-toggle { display: flex; }
-}
-
-@media (prefers-reduced-motion: reduce) and (min-width: 681px) {
-  .portfolio-nav .portfolio-motion-toggle { display: inline-flex; }
-}
-
-@media (prefers-reduced-motion: reduce) and (681px <= width <= 760px) {
-  .portfolio-nav--tools :is(a, button) { padding-inline: 8px; }
-}
-
 @keyframes portfolio-menu-in {
   from { opacity: 0; transform: translateY(-6px); }
   to { opacity: 1; transform: translateY(0); }
@@ -454,7 +434,7 @@ html:has(.portfolio-mobile-menu[open]) { overflow: hidden; }
   animation: portfolio-text-fade 620ms ease-in-out 160ms backwards;
 }
 
-@media (max-width: 680px) {
+@media (max-width: 680px) and (prefers-reduced-motion: no-preference) {
   .portfolio-page :is(p, ul).portfolio-enter {
     animation-name: portfolio-text-fade;
     animation-duration: 620ms;
@@ -463,33 +443,33 @@ html:has(.portfolio-mobile-menu[open]) { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html:not([data-portfolio-motion="full"]) { scroll-behavior: auto; }
-  html:not([data-portfolio-motion="full"]) .portfolio-header { transition: none; }
-  html:not([data-portfolio-motion="full"]) .portfolio-header-inner {
+  html { scroll-behavior: auto; }
+  .portfolio-header { transition: none; }
+  .portfolio-header-inner {
     transition: background-color 200ms ease, border-color 200ms ease;
   }
-  html:not([data-portfolio-motion="full"]) .portfolio-switch-thumb { transition: none; }
-  html:not([data-portfolio-motion="full"]) .portfolio-button:active { transform: none; }
-  html:not([data-portfolio-motion="full"]) .portfolio-page .reveal:not(.reveal--words) {
+  .portfolio-switch-thumb { transition: none; }
+  .portfolio-button:active { transform: none; }
+  .portfolio-page .reveal:not(.reveal--words) {
     transform: none;
     transition-property: opacity;
     transition-duration: 400ms;
   }
-  html:not([data-portfolio-motion="full"]) .portfolio-card-link:is(:hover, :focus-visible) .portfolio-cover-image { transform: none; }
-  html:not([data-portfolio-motion="full"]) .portfolio-card-link:is(:hover, :focus-visible) .aut-tablet { transform: rotate(-8deg); }
-  html:not([data-portfolio-motion="full"]) .portfolio-card-link:is(:hover, :focus-visible) .aut-phone { transform: rotate(7deg); }
-  html:not([data-portfolio-motion="full"]) .folio-word { animation: none; }
-  html:not([data-portfolio-motion="full"]) .portfolio-enter {
+  .portfolio-card-link:is(:hover, :focus-visible) .portfolio-cover-image { transform: none; }
+  .portfolio-card-link:is(:hover, :focus-visible) .aut-tablet { transform: rotate(-8deg); }
+  .portfolio-card-link:is(:hover, :focus-visible) .aut-phone { transform: rotate(7deg); }
+  .folio-word { animation: none; }
+  .portfolio-enter {
     animation-name: portfolio-text-fade;
     animation-duration: 400ms;
   }
-  html:not([data-portfolio-motion="full"]) .portfolio-mobile-menu[open] {
+  .portfolio-mobile-menu[open] {
     animation: portfolio-text-fade 180ms ease-out;
   }
-  html:not([data-portfolio-motion="full"]) :is(h1, h2, h3, h4):has(.folio-word) {
+  :is(h1, h2, h3, h4):has(.folio-word) {
     animation: portfolio-text-fade 280ms ease-out backwards;
   }
-  html:not([data-portfolio-motion="full"]) .portfolio-text-enter { animation-duration: 400ms; animation-delay: 100ms; }
+  .portfolio-text-enter { animation-duration: 400ms; animation-delay: 100ms; }
 }
 
 @media (scripting: none) {
