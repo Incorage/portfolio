@@ -414,8 +414,12 @@ html:has(.portfolio-mobile-menu[open]) { overflow: hidden; }
 .aut-plates a { display:block; cursor:zoom-in; border-radius:6px; }
 .aut-plates--pair { background:#403449; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4%; align-items:center; }
 .aut-figure figcaption { margin-top:10px; font-size:14px; line-height:1.45; color:var(--folio-muted); }
-.folio-word { animation: aut-word-in 260ms ease-out backwards; }
-@keyframes aut-word-in { from { opacity:0; } 48% { color:#e69caa; } to { opacity:1; } }
+.folio-word { display: inline-block; animation: aut-word-in 640ms ease-out backwards; }
+@keyframes aut-word-in {
+  from { opacity: 0; transform: translateY(.22em); }
+  48% { color: #e69caa; }
+  to { opacity: 1; transform: translateY(0); }
+}
 @media(max-width:680px) {
   .aut-stage--cover { aspect-ratio:1.45; }
   .aut-stage--cover .aut-tablet { width:99%; top:21%; left:45%; }
@@ -435,9 +439,15 @@ html:has(.portfolio-mobile-menu[open]) { overflow: hidden; }
   to { opacity: 1; }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-text-enter { animation-name: portfolio-text-fade; }
+}
+
 @media (max-width: 680px) and (prefers-reduced-motion: no-preference) {
-  .portfolio-page .folio-word { animation: none; }
-  .portfolio-page :is(h1, h2, h3, h4):has(.folio-word),
+  .portfolio-page .folio-word { display: inline; animation: none; }
+  .portfolio-page :is(h1, h2, h3, h4):has(.folio-word) {
+    animation: portfolio-text-fade 780ms ease-in-out backwards;
+  }
   .portfolio-page :is(p, ul).portfolio-enter {
     animation: portfolio-text-fade 620ms ease-in-out backwards;
   }

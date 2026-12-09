@@ -34,10 +34,10 @@ export function Reveal({
 
     if (!("IntersectionObserver" in window)) {
       setVisible(true);
+      onRevealRef.current?.();
       return;
     }
 
-    const bottomMargin = Tag === "footer" || window.innerWidth <= 680 ? "0px" : window.innerWidth >= 1024 ? "-160px" : "-96px";
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry?.isIntersecting) {
@@ -45,8 +45,7 @@ export function Reveal({
           onRevealRef.current?.();
           observer.unobserve(node);
         }
-      },
-      { rootMargin: `0px 0px ${bottomMargin} 0px`, threshold: 0.01 }
+      }
     );
 
     observer.observe(node);

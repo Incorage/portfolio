@@ -31,10 +31,12 @@ export function FranchiseCase({ language, project }: { language: Language; proje
         <article className="aut-story">
           {franchiseStory[language].map(chapter => (
             <section key={chapter.title} className="aut-chapter">
-              <div className="portfolio-copy-width">
-                <Reveal as="h2" className="aut-chapter-heading reveal--words"><AnimatedWords text={chapter.title} /></Reveal>
-                {chapter.body.map(paragraph => <Reveal as="p" key={paragraph}>{paragraph}</Reveal>)}
-              </div>
+              <Reveal className="portfolio-copy-width reveal--words">
+                <h2 className="aut-chapter-heading"><AnimatedWords text={chapter.title} /></h2>
+                <div className="portfolio-enter portfolio-text-enter">
+                  {chapter.body.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+                </div>
+              </Reveal>
               {chapter.images && (
                 <figure className="portfolio-width aut-figure">
                   <div className={chapter.images.length > 1 ? "aut-plates aut-plates--pair" : "aut-plates"}>

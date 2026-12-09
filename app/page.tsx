@@ -77,25 +77,27 @@ export default function Home() {
           <Reveal><PortfolioCard language={language} project={franchise} /></Reveal>
         </section>
 
-        <Reveal as="section" className="portfolio-copy-width portfolio-about reveal--words" id="about" aria-labelledby="about-title">
-          <h2 id="about-title"><AnimatedWords text={labels.about} /></h2>
-          <p className="portfolio-about-intro portfolio-enter">{intro.about}</p>
+        <section className="portfolio-copy-width portfolio-about" id="about" aria-labelledby="about-title">
+          <Reveal className="reveal--words">
+            <h2 id="about-title"><AnimatedWords text={labels.about} /></h2>
+            <p className="portfolio-about-intro portfolio-enter portfolio-text-enter">{intro.about}</p>
+          </Reveal>
           <Reveal className="portfolio-experience reveal--words">
             <h3><AnimatedWords text={intro.experience} /></h3>
-            <article>
+            <article className="portfolio-enter portfolio-text-enter">
               <header className="portfolio-experience-heading">
                 <div>
                   <h4><AnimatedWords text={intro.role} /></h4>
-                  <p className="portfolio-enter">{intro.company}</p>
+                  <p>{intro.company}</p>
                 </div>
-                <p className="portfolio-enter"><time dateTime="2024-04">{intro.period}</time></p>
+                <p><time dateTime="2024-04">{intro.period}</time></p>
               </header>
-              <ul className="portfolio-enter">
+              <ul>
                 {intro.responsibilities.map(responsibility => <li key={responsibility}>{responsibility}</li>)}
               </ul>
             </article>
           </Reveal>
-        </Reveal>
+        </section>
       </main>
       <PortfolioFooter language={language} />
     </div>
