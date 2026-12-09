@@ -31,9 +31,9 @@ export function PortfolioProject({ language, project }: { language: Language; pr
           <h1><AnimatedWords text={project.title} /></h1>
         </header>
 
-        <div className="portfolio-width">
+        <Reveal className="portfolio-width">
           <ProjectCover project={project} />
-        </div>
+        </Reveal>
 
         <Reveal as="section" className="portfolio-width portfolio-project-result reveal--words" aria-labelledby="result-title">
           <h2 className="portfolio-section-title" id="result-title"><AnimatedWords text={copy.result} /></h2>

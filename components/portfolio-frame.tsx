@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { Activity, Menu, Moon, Sun, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/reveal";
 import { assets, publicAsset } from "@/lib/assets";
@@ -22,6 +22,7 @@ export function PortfolioHeader({ language, languageHref, onLanguageChange, curr
   const [compact, setCompact] = useState(false);
   const [active, setActive] = useState<Section>("cases");
   const [light, setLight] = useState(false);
+  const [fullMotion, setFullMotion] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menu = useRef<HTMLDialogElement>(null);
 
@@ -33,7 +34,9 @@ export function PortfolioHeader({ language, languageHref, onLanguageChange, curr
       setActive(about && about.getBoundingClientRect().top <= threshold ? "about" : "cases");
     }
 
-    setLight(document.documentElement.dataset.portfolioTheme === "light");
+    const settings = document.documentElement.dataset;
+    setLight(settings.portfolioTheme === "light");
+    setFullMotion(settings.portfolioMotion === "full");
     updateOnScroll();
     window.addEventListener("scroll", updateOnScroll, { passive: true });
     window.addEventListener("resize", updateOnScroll);
@@ -59,12 +62,22 @@ export function PortfolioHeader({ language, languageHref, onLanguageChange, curr
     setLight(!light);
   }
 
+  function toggleMotion() {
+    const next = !fullMotion;
+    const settings = document.documentElement.dataset;
+    if (next) settings.portfolioMotion = "full";
+    else delete settings.portfolioMotion;
+    try { localStorage.setItem("portfolio-motion", next ? "full" : "system"); } catch {}
+    setFullMotion(next);
+  }
+
   const themeLabel = language === "ru"
     ? light ? "Включить тёмную тему" : "Включить светлую тему"
     : light ? "Use dark theme" : "Use light theme";
 
   const copy = siteCopy[language];
   const mobileTheme = language === "ru" ? "Тёмная тема" : "Dark theme";
+  const motionLabel = language === "ru" ? "Полная анимация" : "Full animations";
   const languageBadge = (
     <>
       <img className="portfolio-language-flag" alt="" width={18} height={18} src={nextLanguage === "ru" ? assets.languageRu : assets.languageEn} />
@@ -105,6 +118,9 @@ export function PortfolioHeader({ language, languageHref, onLanguageChange, curr
             {languageControl}
             <button className="portfolio-theme portfolio-desktop-control" aria-label={themeLabel} type="button" onClick={toggleTheme}>
               {light ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />}
+            </button>
+            <button className="portfolio-motion-toggle portfolio-desktop-control" aria-label={motionLabel} aria-pressed={fullMotion} title={motionLabel} type="button" onClick={toggleMotion}>
+              <Activity size={18} aria-hidden="true" />
             </button>
             <button
               aria-controls="portfolio-mobile-menu"
@@ -153,8 +169,14 @@ export function PortfolioHeader({ language, languageHref, onLanguageChange, curr
           <Link href={nav[2].href} aria-current={nav[2].current} onClick={closeMenu}>{nav[2].label}</Link>
           <button aria-checked={!light} role="switch" type="button" onClick={toggleTheme}>
             <span>{mobileTheme}</span>
-            <span className="portfolio-theme-track" aria-hidden="true">
-              <span className="portfolio-theme-thumb" />
+            <span className="portfolio-switch-track" aria-hidden="true">
+              <span className="portfolio-switch-thumb" />
+            </span>
+          </button>
+          <button className="portfolio-motion-toggle" aria-checked={fullMotion} role="switch" type="button" onClick={toggleMotion}>
+            <span>{motionLabel}</span>
+            <span className="portfolio-switch-track" aria-hidden="true">
+              <span className="portfolio-switch-thumb" />
             </span>
           </button>
         </nav>
@@ -164,29 +186,11 @@ export function PortfolioHeader({ language, languageHref, onLanguageChange, curr
 }
 
 export function PortfolioFooter({ language }: { language: Language }) {
-  const [fullMotion, setFullMotion] = useState(false);
-
-  useEffect(() => {
-    setFullMotion(document.documentElement.dataset.portfolioMotion === "full");
-  }, []);
-
-  function toggleMotion() {
-    const next = !fullMotion;
-    const settings = document.documentElement.dataset;
-    if (next) settings.portfolioMotion = "full";
-    else delete settings.portfolioMotion;
-    try { localStorage.setItem("portfolio-motion", next ? "full" : "system"); } catch {}
-    setFullMotion(next);
-  }
-
   return (
     <Reveal as="footer" className="portfolio-footer portfolio-width">
       <a className="portfolio-name" href={publicAsset(homeHref(language, "top"))}>{profile.name[language]}</a>
       <div className="portfolio-footer-links">
         <Link href={contactsHref(language)}>{portfolioLabels[language].contacts}</Link>
-        <button className="portfolio-motion-toggle" type="button" aria-pressed={fullMotion} onClick={toggleMotion}>
-          {language === "ru" ? "Полная анимация" : "Full animations"}
-        </button>
       </div>
     </Reveal>
   );

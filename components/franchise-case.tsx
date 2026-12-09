@@ -7,6 +7,16 @@ import { franchiseStory } from "@/lib/franchise-story";
 import { caseHref } from "@/lib/portfolio-navigation";
 import { type Language, type Project } from "@/lib/portfolio";
 
+const screenshotDimensions = {
+  schedule: { width: 1366, height: 900 },
+  form: { width: 500, height: 600 },
+  result: { width: 500, height: 590 },
+  objects: { width: 1280, height: 800 },
+  chat: { width: 1280, height: 800 },
+  dashboard: { width: 1366, height: 768 },
+  phone: { width: 390, height: 844 }
+};
+
 export function FranchiseCase({ language, project }: { language: Language; project: Project }) {
   const russian = language === "ru";
   const name = russian ? "АУТ · Франшиза" : "AUT · Franchise";
@@ -39,13 +49,13 @@ export function FranchiseCase({ language, project }: { language: Language; proje
               </Reveal>
               {chapter.images && (
                 <figure className="portfolio-width aut-figure">
-                  <div className={chapter.images.length > 1 ? "aut-plates aut-plates--pair" : "aut-plates"}>
+                  <Reveal className={chapter.images.length > 1 ? "aut-plates aut-plates--pair" : "aut-plates"}>
                     {chapter.images.map(key => (
                       <a key={key} href={assets.franchise[key]} aria-label={`${russian ? "Увеличить" : "Enlarge"} · ${alt[key]}`}>
-                        <img alt={alt[key]} src={assets.franchise[key]} loading="lazy" decoding="async" />
+                        <img alt={alt[key]} src={assets.franchise[key]} loading="lazy" decoding="async" {...screenshotDimensions[key]} />
                       </a>
                     ))}
-                  </div>
+                  </Reveal>
                   {chapter.caption && <Reveal as="figcaption">{chapter.caption}</Reveal>}
                 </figure>
               )}

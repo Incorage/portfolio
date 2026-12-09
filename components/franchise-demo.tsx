@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FranchiseMockup } from "@/components/franchise-mockup";
+import { Reveal } from "@/components/reveal";
 import type { Language } from "@/lib/portfolio";
 
 const demoUrl = `${process.env.NEXT_PUBLIC_PORTFOLIO_BASE_PATH ?? ""}/franchise-demo/index.html?embed=1#/home`;
@@ -35,7 +36,7 @@ export function FranchiseDemo({ language }: { language: Language }) {
   }, [open, status]);
 
   return (
-    <section className="portfolio-width franchise-demo portfolio-enter" aria-label={copy.title} data-open={open} ref={section}>
+    <section className="portfolio-width franchise-demo" aria-label={copy.title} data-open={open} ref={section}>
       <div className="franchise-demo-actions">
         <button className="portfolio-button" type="button" aria-expanded={open} aria-controls="franchise-demo-content" ref={toggleButton} onClick={() => {
           setStatus("loading");
@@ -66,7 +67,9 @@ export function FranchiseDemo({ language }: { language: Language }) {
               />
             )}
           </div>
-        ) : <FranchiseMockup />}
+        ) : (
+          <Reveal><FranchiseMockup /></Reveal>
+        )}
       </div>
     </section>
   );

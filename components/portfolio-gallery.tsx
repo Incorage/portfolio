@@ -28,7 +28,7 @@ export function PortfolioGallery({ language, project }: { language: Language; pr
         <h2 className="portfolio-section-title" id="gallery-title"><AnimatedWords text={labels.gallery} /></h2>
         {project.note ? <p className="portfolio-meta portfolio-text-enter">{project.note}</p> : null}
       </Reveal>
-      <div className={`portfolio-gallery-grid portfolio-gallery-grid--${project.imageKind}`}>
+      <Reveal className={`portfolio-gallery-grid portfolio-gallery-grid--${project.imageKind}`}>
         {project.images.map((image, index) => (
           <button
             aria-label={copy.openImage(index + 1, project.title)}
@@ -40,7 +40,7 @@ export function PortfolioGallery({ language, project }: { language: Language; pr
             <img alt="" decoding="async" loading="lazy" src={project.previewImages[index] ?? image} />
           </button>
         ))}
-      </div>
+      </Reveal>
       <dialog
         aria-label={labels.gallery}
         className="portfolio-gallery-dialog"
