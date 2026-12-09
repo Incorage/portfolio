@@ -37,7 +37,7 @@ export function PortfolioProject({ language, project }: { language: Language; pr
 
         <Reveal as="section" className="portfolio-width portfolio-project-result reveal--words" aria-labelledby="result-title">
           <h2 className="portfolio-section-title" id="result-title"><AnimatedWords text={copy.result} /></h2>
-          <p className="portfolio-enter">{project.result}</p>
+          <p className="portfolio-text-enter">{project.result}</p>
         </Reveal>
 
         <Reveal as="dl" className="portfolio-width portfolio-project-facts">

@@ -68,7 +68,7 @@ export default function Home() {
         <section className="portfolio-width portfolio-intro" aria-labelledby="intro-title">
           <img alt={profile.name[language]} className="portfolio-avatar portfolio-enter" src={assets.avatar} width={100} height={144} />
           <h1 id="intro-title"><AnimatedWords key={language} text={intro.title} /></h1>
-          <p className="portfolio-enter" key={language}>{intro.description}</p>
+          <p className="portfolio-text-enter" key={language}>{intro.description}</p>
           <a className="portfolio-button portfolio-enter" href={profile.telegram}>{copy.telegramCta}</a>
         </section>
 
@@ -80,11 +80,11 @@ export default function Home() {
         <section className="portfolio-copy-width portfolio-about" id="about" aria-labelledby="about-title">
           <Reveal className="reveal--words">
             <h2 id="about-title"><AnimatedWords text={labels.about} /></h2>
-            <p className="portfolio-about-intro portfolio-enter portfolio-text-enter">{intro.about}</p>
+            <p className="portfolio-about-intro portfolio-text-enter">{intro.about}</p>
           </Reveal>
           <Reveal className="portfolio-experience reveal--words">
             <h3><AnimatedWords text={intro.experience} /></h3>
-            <article className="portfolio-enter portfolio-text-enter">
+            <article className="portfolio-text-enter">
               <header className="portfolio-experience-heading">
                 <div>
                   <h4><AnimatedWords text={intro.role} /></h4>

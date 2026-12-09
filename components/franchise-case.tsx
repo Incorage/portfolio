@@ -21,7 +21,7 @@ export function FranchiseCase({ language, project }: { language: Language; proje
       <main className="portfolio-project portfolio-project--franchise">
         <header className="portfolio-copy-width franchise-heading">
           <h1><AnimatedWords text={name} /></h1>
-          <p className="portfolio-enter">{description}</p>
+          <p className="portfolio-text-enter">{description}</p>
           <dl className="franchise-role portfolio-enter">
             <dt>{russian ? "Роль" : "Role"}</dt><dd>{project.role.title}</dd>
             <dt>{russian ? "Год" : "Year"}</dt><dd>{project.year}</dd>
@@ -33,7 +33,7 @@ export function FranchiseCase({ language, project }: { language: Language; proje
             <section key={chapter.title} className="aut-chapter">
               <Reveal className="portfolio-copy-width reveal--words">
                 <h2 className="aut-chapter-heading"><AnimatedWords text={chapter.title} /></h2>
-                <div className="portfolio-enter portfolio-text-enter">
+                <div className="portfolio-text-enter">
                   {chapter.body.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
                 </div>
               </Reveal>

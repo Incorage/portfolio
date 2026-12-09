@@ -219,7 +219,7 @@ body { background: var(--folio-page); color: var(--folio-ink); }
 .franchise-demo-message { position: absolute; z-index: 1; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: var(--folio-surface); font-size: 14px; }
 
 .portfolio-enter { animation: portfolio-enter 760ms var(--folio-ease) backwards; }
-.portfolio-intro > p, .franchise-heading > p, .portfolio-contact-list { animation-delay: 120ms; }
+.portfolio-contact-list { animation-delay: 120ms; }
 .portfolio-intro .portfolio-button, .franchise-role, .franchise-demo { animation-delay: 255ms; }
 
 @keyframes portfolio-enter {
@@ -231,7 +231,7 @@ body { background: var(--folio-page); color: var(--folio-ink); }
 .portfolio-page .reveal[data-reveal-visible="true"] { transform: translateY(0); }
 .portfolio-page .reveal:focus-within { opacity: 1; transform: none; }
 .portfolio-page .reveal--words.reveal { opacity: 1; transform: none; transition: none; }
-.portfolio-page .reveal[data-reveal-visible="false"]:not(:focus-within) :is(.folio-word, .portfolio-enter) {
+.portfolio-page .reveal[data-reveal-visible="false"]:not(:focus-within) :is(.folio-word, .portfolio-enter, .portfolio-text-enter, :is(h1, h2, h3, h4):has(.folio-word)) {
   animation-play-state: paused;
 }
 
@@ -338,9 +338,9 @@ html:has(.portfolio-mobile-menu[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .portfolio-page *, .portfolio-page *::before, .portfolio-page *::after { animation-duration: 0s !important; transition-duration: 0s !important; }
+  .portfolio-page *, .portfolio-page *::before, .portfolio-page *::after { transition-duration: 0s !important; }
   .portfolio-page .reveal { opacity: 1; transform: none; }
-  .portfolio-enter, .portfolio-mobile-menu[open] { animation: none; }
+  .portfolio-page :is(.portfolio-enter, .portfolio-mobile-menu[open]) { animation: none; }
 }
 
 /* The cover is an editorial crop. The case uses the same captures at their native proportions. */
@@ -430,17 +430,13 @@ html:has(.portfolio-mobile-menu[open]) { overflow: hidden; }
   .aut-stage--case .aut-phone { width:25%; right:0; }
   .aut-plates--pair { grid-template-columns:1fr; gap:20px; }
 }
-@media(prefers-reduced-motion:reduce) {
-  .folio-word { animation:none; }
-}
-
 @keyframes portfolio-text-fade {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .portfolio-text-enter { animation-name: portfolio-text-fade; }
+.portfolio-text-enter {
+  animation: portfolio-text-fade 620ms ease-in-out 160ms backwards;
 }
 
 @media (max-width: 680px) and (prefers-reduced-motion: no-preference) {
@@ -451,7 +447,12 @@ html:has(.portfolio-mobile-menu[open]) { overflow: hidden; }
   .portfolio-page :is(p, ul).portfolio-enter {
     animation: portfolio-text-fade 620ms ease-in-out backwards;
   }
-  .portfolio-page .reveal[data-reveal-visible="false"]:not(:focus-within) :is(h1, h2, h3, h4):has(.folio-word) {
-    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-page .folio-word { display: inline; animation: none; }
+  .portfolio-page :is(h1, h2, h3, h4):has(.folio-word) {
+    animation: portfolio-text-fade 280ms ease-out backwards;
   }
+  .portfolio-text-enter { animation-duration: 280ms; animation-delay: 100ms; }
 }

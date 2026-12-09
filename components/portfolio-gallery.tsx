@@ -24,8 +24,10 @@ export function PortfolioGallery({ language, project }: { language: Language; pr
 
   return (
     <section className="portfolio-width portfolio-gallery" aria-labelledby="gallery-title">
-      <Reveal as="h2" className="portfolio-section-title reveal--words" id="gallery-title"><AnimatedWords text={labels.gallery} /></Reveal>
-      {project.note ? <Reveal as="p" className="portfolio-meta">{project.note}</Reveal> : null}
+      <Reveal className="reveal--words">
+        <h2 className="portfolio-section-title" id="gallery-title"><AnimatedWords text={labels.gallery} /></h2>
+        {project.note ? <p className="portfolio-meta portfolio-text-enter">{project.note}</p> : null}
+      </Reveal>
       <div className={`portfolio-gallery-grid portfolio-gallery-grid--${project.imageKind}`}>
         {project.images.map((image, index) => (
           <button
